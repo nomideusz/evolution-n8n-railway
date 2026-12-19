@@ -41,7 +41,7 @@ Service map:
 | Service | Image | Role |
 |---|---|---|
 | evolution | `ghcr.io/two-workspaces/evolution` (Evolution API v2.3.8, [source](https://github.com/two-workspaces/evolution)) | WhatsApp REST API + manager UI, public domain |
-| n8n | `n8nio/n8n:2.50.14` | Workflow automation, public domain, volume at `/home/node/.n8n` |
+| n8n | `n8nio/n8n:2.50.16` | Workflow automation, public domain, volume at `/home/node/.n8n` |
 | postgres | `postgres:16-alpine` | Both apps' data (`evolution` + `n8n` DBs), on a volume |
 | redis | `redis:7-alpine` | Evolution's cache and WhatsApp encryption keys, append-only file on a volume at `/data` |
 
@@ -59,7 +59,7 @@ Notes and limits:
 - WhatsApp pairing state survives redeploys: credentials in Postgres, encryption keys in Redis. Deleting either volume means pairing every number again.
 - **Deployed before 10 November 2026?** Your `redis` service has no volume, so a Redis restart or redeploy loses the encryption keys: messages can then fail to decrypt and numbers may need pairing again. To fix it, attach a volume mounted at `/data` to the `redis` service. Attaching it restarts Redis one last time without the keys, so check your numbers afterwards and pair again if needed.
 - Unofficial WhatsApp Web instances (QR pairing, via Baileys) can be banned by Meta for spam-like behavior — use the official Business API integration for high-volume sending.
-- n8n stays on the 2.x line, which n8n keeps patching for security; it's updated here as fixes ship (2.50.12 carries the December 2026 advisories). Moving to n8n 3 changes the database for good, so it isn't pushed to running stacks.
+- n8n stays on the 2.x line, which n8n keeps patching for security; it's updated here as fixes ship (2.50.16 runs on Node.js 26.15.1, which closes the critical CVE-2026-143945). Moving to n8n 3 changes the database for good, so it isn't pushed to running stacks.
 - n8n runs single-process here (no queue mode); add workers + a queue-mode Redis if you push past hundreds of executions per minute.
 
 ## Why Deploy Evolution API + n8n on Railway?
