@@ -1,5 +1,5 @@
 # upgrade: npm n8n
-FROM n8nio/n8n:2.50.16
+FROM n8nio/n8n:2.50.17
 
 ENV DB_TYPE=postgresdb \
     DB_POSTGRESDB_PORT=5432 \
